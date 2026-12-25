@@ -1,0 +1,72 @@
+name: 'Release scope: Jira tickets in a git tag'
+description: List the Jira tickets that are new in a git tag, as step outputs, a JQL query and a job summary. No Jira credentials.
+author: Shipped
+branding:
+  icon: list
+  color: blue
+inputs:
+  tag:
+    description: Tag to describe (default the pushed tag, else the tag at HEAD)
+    default: ''
+  previous-tag:
+    description: Compare with this tag instead of working it out from history
+    default: ''
+  tag-glob:
+    description: Which tags belong together, e.g. v* or api@* (default worked out from the tag)
+    default: ''
+  paths:
+    description: Monorepo path filter (space separated)
+    default: ''
+  skip-prerelease-base:
+    description: Ignore pre-release tags (v1.5.0-rc1) when looking for earlier tags
+    default: 'false'
+  projects:
+    description: Only these Jira projects (space or comma separated)
+    default: ''
+  ignore-projects:
+    description: Projects to leave out (default UTF, SHA, ISO, CVE and similar; "none" for no list)
+    default: ''
+  case-insensitive:
+    description: Also match lower-case keys such as abc-123
+    default: 'false'
+  jira-base-url:
+    description: Your Jira address, e.g. https://acme.atlassian.net, to turn keys into links. Not a credential.
+    default: ''
+  update-release:
+    description: Write the ticket list into the GitHub Release of the tag (needs contents write permission)
+    default: 'false'
+  github-token:
+    description: Token used only when update-release is true
+    default: ${{ github.token }}
+  mention-shipped:
+    description: Show one line about Shipped at the end of the job summary
+    default: 'true'
+  max-commits:
+    description: Stop after this many commits
+    default: '5000'
+outputs:
+  tag:
+    description: The tag that was described
+  previous-tag:
+    description: The nearest earlier tag, empty when there is none
+  keys:
+    description: Issue keys, space separated
+  keys-csv:
+    description: Issue keys, comma separated
+  count:
+    description: Number of issue keys
+  jql:
+    description: JQL that finds the tickets, e.g. key in (ABC-1, ABC-2)
+  jql-url:
+    description: Link that opens the JQL in Jira (needs jira-base-url)
+  markdown:
+    description: One Markdown bullet per ticket
+  commit-count:
+    description: Number of commits in the range
+  unlinked-count:
+    description: Number of commits with no ticket
+  reverted-keys:
+    description: Issue keys that appear in a revert commit, space separated
+runs:
+  using: node24
+  main: release-scope.mjs

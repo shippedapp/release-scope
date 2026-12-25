@@ -1,0 +1,11 @@
+{
+  "name": "release-scope",
+  "version": "1.0.0",
+  "private": true,
+  "description": "List the Jira tickets that are new in a git tag. No Jira credentials.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "release-scope": "release-scope.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
