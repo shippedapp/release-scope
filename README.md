@@ -166,7 +166,8 @@ number in ordinary commit messages are left out by default: `UTF-8`, `SHA-256`, 
 - Your project is on that list (say `ES` or `MD`): set `ignore-projects: none`, or list your own.
 - You want certainty: set `projects: ABC WEB` and only those count.
 
-Jira's `key in (...)` reports an error when one of the keys does not exist, so a clean list matters.
+A wrong key shows up in Jira as a warning above the search results, or as somebody else's ticket if a
+project with that key happens to exist, so a clean list matters.
 
 ## What it does not do
 
